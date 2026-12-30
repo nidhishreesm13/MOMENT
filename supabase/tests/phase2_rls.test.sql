@@ -32,6 +32,18 @@ VALUES
   ('33333333-3333-3333-3333-333333333333', 'vendor'),
   ('66666666-6666-6666-6666-666666666666', 'admin');
 
+-- Seed sample vendor row (satisfies Phase 3 FK vendor_members.vendor_id -> vendors.id)
+INSERT INTO public.vendors (id, business_name, slug, category_id, status, verification_status, permission_to_publish)
+VALUES (
+  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+  'Phase 2 Team Test Vendor',
+  'phase2-team-test-vendor',
+  (SELECT id FROM public.categories ORDER BY sort_order LIMIT 1),
+  'draft',
+  'pending_verification',
+  false
+);
+
 -- Seed vendor team for a sample vendor_id
 INSERT INTO public.vendor_members (vendor_id, user_id, member_role, status)
 VALUES
