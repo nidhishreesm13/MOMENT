@@ -11,6 +11,10 @@ export default async function LoginPage({
   const params = await searchParams;
   const configured = isSupabaseConfigured();
 
+  if (!configured) {
+    console.warn("MOMENT auth warning: Supabase environment variables are not configured.");
+  }
+
   return (
     <AuthCard
       eyebrow="Welcome Back"
@@ -25,14 +29,6 @@ export default async function LoginPage({
         </p>
       }
     >
-      {(!configured || params.setup === "required") && (
-        <div className="mb-5 rounded-xl border border-gold/50 bg-gold/10 px-4 py-3 text-xs leading-relaxed text-royal">
-          <strong>Setup notice:</strong> Connect your Supabase project in{" "}
-          <code className="rounded bg-white/70 px-1 py-0.5">.env.local</code>{" "}
-          and apply the Phase 2 SQL migration to enable live authentication.
-        </div>
-      )}
-
       {params.error === "auth_callback_failed" && (
         <p className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800">
           Authentication link could not be verified. Please try signing in again.

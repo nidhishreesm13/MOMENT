@@ -32,10 +32,8 @@ export async function signInAction(
   formData: FormData
 ): Promise<AuthActionState> {
   if (!isSupabaseConfigured()) {
-    return {
-      error:
-        "Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.",
-    };
+    console.warn("MOMENT auth warning: signInAction called without Supabase configuration.");
+    return { error: "Login is temporarily unavailable" };
   }
 
   const parsed = loginSchema.safeParse({
@@ -69,10 +67,8 @@ export async function signUpAction(
   formData: FormData
 ): Promise<AuthActionState> {
   if (!isSupabaseConfigured()) {
-    return {
-      error:
-        "Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.",
-    };
+    console.warn("MOMENT auth warning: signUpAction called without Supabase configuration.");
+    return { error: "Login is temporarily unavailable" };
   }
 
   const parsed = signupSchema.safeParse({
@@ -126,10 +122,8 @@ export async function forgotPasswordAction(
   formData: FormData
 ): Promise<AuthActionState> {
   if (!isSupabaseConfigured()) {
-    return {
-      error:
-        "Supabase is not configured yet. Add your Supabase environment variables to .env.local.",
-    };
+    console.warn("MOMENT auth warning: forgotPasswordAction called without Supabase configuration.");
+    return { error: "Login is temporarily unavailable" };
   }
 
   const parsed = forgotPasswordSchema.safeParse({
@@ -160,10 +154,8 @@ export async function resetPasswordAction(
   formData: FormData
 ): Promise<AuthActionState> {
   if (!isSupabaseConfigured()) {
-    return {
-      error:
-        "Supabase is not configured yet. Add your Supabase environment variables to .env.local.",
-    };
+    console.warn("MOMENT auth warning: resetPasswordAction called without Supabase configuration.");
+    return { error: "Login is temporarily unavailable" };
   }
 
   const parsed = resetPasswordSchema.safeParse({
