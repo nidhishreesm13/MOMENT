@@ -1,23 +1,45 @@
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { AuthCard } from "@/components/auth/AuthCard";
+import { LoginForm } from "@/components/auth/LoginForm";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-export default function LoginPlaceholderPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; setup?: string; error?: string }>;
+}) {
+  const params = await searchParams;
+  const configured = isSupabaseConfigured();
+
   return (
-    <section className="editorial-container section-padding">
-      <div className="hairline mx-auto max-w-xl rounded-editorial bg-white p-8 text-center shadow-editorial sm:p-12">
-        <p className="eyebrow">Coming in Phase 2</p>
-        <h1 className="mt-3 font-serif text-4xl font-medium text-royal">
-          Login &amp; Sign Up
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-          Secure Supabase authentication with customer, vendor, and admin roles
-          and Row Level Security will be enabled in Phase 2 after approval.
+    <AuthCard
+      eyebrow="Welcome Back"
+      title="Sign In to MOMENT"
+      description="Access your saved celebrations, enquiries, bookings, or business workspace."
+      footer={
+        <p>
+          New to MOMENT?{" "}
+          <Link href="/signup" className="font-semibold text-royal hover:text-gold-dark">
+            Create an account
+          </Link>
         </p>
-        <div className="mt-8">
-          <Button href="/" variant="primary">
-            Return Home
-          </Button>
+      }
+    >
+      {(!configured || params.setup === "required") && (
+        <div className="mb-5 rounded-xl border border-gold/50 bg-gold/10 px-4 py-3 text-xs leading-relaxed text-royal">
+          <strong>Setup notice:</strong> Connect your Supabase project in{" "}
+          <code className="rounded bg-white/70 px-1 py-0.5">.env.local</code>{" "}
+          and apply the Phase 2 SQL migration to enable live authentication.
         </div>
-      </div>
-    </section>
+      )}
+
+      {params.error === "auth_callback_failed" && (
+        <p className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800">
+          Authentication link could not be verified. Please try signing in again.
+        </p>
+      )}
+
+      <LoginForm nextPath={params.next} />
+    </AuthCard>
   );
 }
