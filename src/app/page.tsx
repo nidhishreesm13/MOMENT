@@ -8,7 +8,10 @@ import { EDITORIAL_MEDIA } from "@/lib/constants/editorial-media";
 import {
   BANGALORE_ZONES,
   EXPANSION_REGIONS,
+  PLANNING_PILLARS,
+  TRIP_TYPES,
   VENDOR_CATEGORIES,
+  WEDDING_IDEA_CATEGORIES,
 } from "@/lib/constants/site-data";
 
 export default function HomePage() {
@@ -232,6 +235,151 @@ export default function HomePage() {
               >
                 {city}
               </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Wedding Ideas Section */}
+      <section
+        id="ideas"
+        className="section-padding scroll-mt-20 border-t border-beige/80 bg-ivory"
+      >
+        <div className="editorial-container">
+          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="hairline overflow-hidden rounded-editorial bg-white p-2.5 shadow-card">
+              <EditorialImage
+                src={EDITORIAL_MEDIA.ideasDecor.src}
+                alt={EDITORIAL_MEDIA.ideasDecor.alt}
+                fallbackLabel="Wedding Ideas & Inspiration"
+                className="aspect-[4/3] w-full rounded-[0.95rem]"
+              />
+            </div>
+
+            <div>
+              <p className="eyebrow">Editorial Inspiration</p>
+              <h2 className="mt-3 font-serif text-4xl font-medium text-royal sm:text-5xl">
+                Wedding Ideas &amp; Moodboards
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                Explore celebration themes and ceremony aesthetics. Saving and
+                personal moodboards are coming soon.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                {WEDDING_IDEA_CATEGORIES.map((idea) => (
+                  <span
+                    key={idea.slug}
+                    className="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium tracking-wide text-royal"
+                  >
+                    {idea.label}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7">
+                <Button href="/wedding-ideas" variant="outline">
+                  Explore Wedding Ideas
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trips Section */}
+      <section id="trips" className="section-padding scroll-mt-20 bg-white">
+        <div className="editorial-container">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <p className="eyebrow">Curated Journeys · Enquiries Opening Soon</p>
+              <h2 className="mt-3 font-serif text-4xl font-medium text-royal sm:text-5xl">
+                Trips &amp; Destination Celebrations
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                Thoughtfully curated journeys for destination weddings,
+                honeymoons, and pre-wedding getaways. Enquiries are opening
+                soon.
+              </p>
+
+              <div className="mt-8 space-y-4">
+                {TRIP_TYPES.map((trip) => (
+                  <div
+                    key={trip.title}
+                    className="hairline flex flex-col justify-between gap-2 rounded-2xl bg-ivory/65 p-5 sm:flex-row sm:items-center"
+                  >
+                    <div>
+                      <h3 className="font-serif text-2xl font-medium text-royal">
+                        {trip.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-ink-muted">
+                        {trip.description}
+                      </p>
+                    </div>
+                    <span className="inline-flex w-fit shrink-0 rounded-full border border-gold/50 bg-gold/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                      {trip.tag}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7">
+                <Button href="/trips" variant="outline">
+                  View Trips Preview
+                </Button>
+              </div>
+            </div>
+
+            <div className="hairline overflow-hidden rounded-editorial bg-ivory p-2.5 shadow-card">
+              <EditorialImage
+                src={EDITORIAL_MEDIA.tripsLakefront.src}
+                alt={EDITORIAL_MEDIA.tripsLakefront.alt}
+                fallbackLabel="Destination Journeys"
+                className="aspect-[4/3] w-full rounded-[0.95rem]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Planning Tools Preview */}
+      <section
+        id="planning"
+        className="section-padding scroll-mt-20 border-t border-beige/80 bg-ivory"
+      >
+        <div className="editorial-container">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Calm Organisation · Coming Soon</p>
+              <h2 className="mt-3 font-serif text-4xl font-medium text-royal sm:text-5xl">
+                Your Wedding Planning Suite
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                Keep checklists, budgets, and event schedules in one private
+                workspace built for couples and families.
+              </p>
+            </div>
+            <Button href="/planning" variant="outline" className="w-fit">
+              Preview Planning
+            </Button>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PLANNING_PILLARS.map((pillar) => (
+              <div
+                key={pillar.number}
+                className="hairline rounded-2xl bg-white p-6 shadow-card"
+              >
+                <span className="font-serif text-3xl font-medium text-gold">
+                  {pillar.number}
+                </span>
+                <h3 className="mt-4 font-serif text-2xl font-medium text-royal">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {pillar.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>

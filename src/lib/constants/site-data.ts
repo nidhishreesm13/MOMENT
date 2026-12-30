@@ -6,6 +6,9 @@ export type NavItem = {
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Vendors", href: "/vendors" },
+  { label: "Wedding Ideas", href: "/wedding-ideas" },
+  { label: "Trips", href: "/trips" },
+  { label: "Planning", href: "/planning" },
   { label: "Search", href: "/vendors" },
 ];
 
@@ -198,19 +201,19 @@ export const PLANNING_PILLARS = [
 export const TRIP_TYPES = [
   {
     title: "Destination Weddings",
-    tag: "Enquiry Only",
+    tag: "Enquiries opening soon",
     description:
       "Heritage palaces, coastal estates, and hill retreats tailored for multi-day celebrations.",
   },
   {
     title: "Honeymoon Escapes",
-    tag: "Enquiry Only",
+    tag: "Enquiries opening soon",
     description:
       "Thoughtfully paced itineraries across serene lakes, beaches, and mountain hideaways.",
   },
   {
     title: "Pre-Wedding Getaways",
-    tag: "Enquiry Only",
+    tag: "Enquiries opening soon",
     description:
       "Intimate family retreats and celebratory weekends designed around your schedule.",
   },
