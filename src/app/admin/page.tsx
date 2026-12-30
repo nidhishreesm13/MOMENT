@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { AdminVendorActions } from "@/components/admin/AdminVendorActions";
 import { AdminClaimActions } from "@/components/admin/AdminClaimActions";
 import { AdminTaxonomyForms } from "@/components/admin/AdminTaxonomyForms";
+import {
+  EnquiryStatusControl,
+  VisitStatusControl,
+} from "@/components/enquiries/StatusControls";
 
 export default async function AdminDashboardPage() {
   const session = await requireRole("admin", "/admin");
@@ -16,6 +20,8 @@ export default async function AdminDashboardPage() {
     { data: categories },
     { data: locations },
     { data: auditLogs },
+    { data: enquiries },
+    { data: visits },
   ] = await Promise.all([
     supabase
       .from("vendors")
@@ -43,6 +49,20 @@ export default async function AdminDashboardPage() {
       .select("id, action, entity_type, reason, created_at")
       .order("created_at", { ascending: false })
       .limit(20),
+    supabase
+      .from("enquiries")
+      .select(
+        "id, contact_name, contact_email, contact_phone, event_type, event_date, message, status, vendor_notes, created_at"
+      )
+      .order("created_at", { ascending: false })
+      .limit(30),
+    supabase
+      .from("booking_visits")
+      .select(
+        "id, contact_name, contact_email, contact_phone, visit_type, scheduled_at, notes, status, vendor_notes, created_at"
+      )
+      .order("created_at", { ascending: false })
+      .limit(30),
   ]);
 
   return (
@@ -184,6 +204,55 @@ export default async function AdminDashboardPage() {
         <AdminTaxonomyForms
           parentLocations={(locations ?? []).filter((l) => l.level !== "locality")}
         />
+      </div>
+
+      {/* Enquiries & Visit Requests */}
+      <div className="space-y-4">
+        <h2 className="font-serif text-3xl font-medium text-royal">
+          Enquiries ({enquiries?.length ?? 0}) &amp; Visit Requests ({visits?.length ?? 0})
+        </h2>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {(enquiries ?? []).map((e) => (
+            <div key={e.id} className="hairline rounded-2xl bg-white p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-royal">{e.contact_name}</p>
+                  <p className="text-xs text-ink-muted">
+                    {e.contact_email} · {e.contact_phone}
+                  </p>
+                </div>
+                <span className="rounded-full bg-powder/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-royal">
+                  enquiry · {e.status}
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-ink">{e.message}</p>
+              <EnquiryStatusControl enquiryId={e.id} currentStatus={e.status} />
+            </div>
+          ))}
+          {(visits ?? []).map((v) => (
+            <div key={v.id} className="hairline rounded-2xl bg-white p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-royal">{v.contact_name}</p>
+                  <p className="text-xs text-ink-muted">
+                    {v.contact_email} · {v.contact_phone}
+                  </p>
+                </div>
+                <span className="rounded-full border border-gold/60 bg-gold/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-royal">
+                  visit · {v.status}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-ink-muted">
+                {v.visit_type.replace("_", " ")} · {new Date(v.scheduled_at).toLocaleString()}
+              </p>
+              {v.notes && <p className="mt-2 text-xs text-ink">{v.notes}</p>}
+              <VisitStatusControl visitId={v.id} currentStatus={v.status} />
+            </div>
+          ))}
+          {(enquiries ?? []).length === 0 && (visits ?? []).length === 0 && (
+            <p className="text-sm text-ink-muted">No enquiries or visit requests yet.</p>
+          )}
+        </div>
       </div>
 
       {/* Immutable Audit Log */}

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BedDouble, MapPin, ShieldCheck, Users } from "lucide-react";
+import { getCurrentSession } from "@/lib/auth/guards";
+import { Button } from "@/components/ui/Button";
+import { EnquiryVisitForms } from "@/components/vendors/EnquiryVisitForms";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { getPublicVendorBySlug } from "@/lib/queries/public-vendors";
 import {
@@ -15,7 +18,10 @@ export default async function VendorProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const vendor = await getPublicVendorBySlug(slug);
+  const [vendor, session] = await Promise.all([
+    getPublicVendorBySlug(slug),
+    getCurrentSession(),
+  ]);
 
   if (!vendor) {
     notFound();
@@ -195,6 +201,32 @@ export default async function VendorProfilePage({
           <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-muted sm:text-[15px]">
             {vendor.description}
           </p>
+        </section>
+      )}
+
+      {/* Enquiries & Visit Requests (login required + consent) */}
+      {session ? (
+        <EnquiryVisitForms
+          vendorId={vendor.id}
+          vendorSlug={vendor.slug}
+          defaultName={session.profile?.full_name}
+          defaultEmail={session.email}
+        />
+      ) : (
+        <section className="hairline rounded-editorial bg-white p-7 text-center shadow-card sm:p-10">
+          <p className="eyebrow">Enquiries &amp; Visits</p>
+          <h2 className="mt-2 font-serif text-3xl font-medium text-royal">
+            Sign in to enquire or request a visit
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+            To protect your privacy, enquiries and visit requests require an
+            account and explicit consent before contact details are shared.
+          </p>
+          <div className="mt-6">
+            <Button href={`/login?next=${encodeURIComponent(`/vendors/${vendor.slug}`)}`} variant="primary">
+              Sign In to Continue
+            </Button>
+          </div>
         </section>
       )}
     </article>

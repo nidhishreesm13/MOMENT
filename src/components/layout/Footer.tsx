@@ -81,8 +81,22 @@ export function Footer() {
                   Sign In / Create Account
                 </Link>
               </li>
-              <li className="text-powder/55">Privacy Policy (Phase 8)</li>
-              <li className="text-powder/55">Terms of Service (Phase 8)</li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="transition-colors hover:text-gold-light"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="transition-colors hover:text-gold-light"
+                >
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -90,8 +104,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-8 text-xs text-powder/70 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} MOMENT. All rights reserved.</p>
           <p>
-            No fabricated listings, prices, or reviews. Verified vendors launch
-            in upcoming phases.
+            No fabricated listings, prices, or reviews.
           </p>
         </div>
       </div>

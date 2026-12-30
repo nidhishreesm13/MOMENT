@@ -5,11 +5,8 @@ export type NavItem = {
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Vendors", href: "/#categories" },
-  { label: "Wedding Ideas", href: "/#ideas" },
-  { label: "Trips", href: "/#trips" },
-  { label: "Planning", href: "/#planning" },
-  { label: "Search", href: "/#hero-search" },
+  { label: "Vendors", href: "/vendors" },
+  { label: "Search", href: "/vendors" },
 ];
 
 export type VendorCategorySeed = {
