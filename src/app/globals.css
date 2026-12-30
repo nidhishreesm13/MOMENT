@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cormorant: "Cormorant Garamond", Georgia, Cambria, serif;
+    --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --color-ivory: #faf8f3;
+    --color-royal: #173b5b;
+    --color-gold: #c9a66b;
+    --color-white: #ffffff;
+    --color-powder: #dce6eb;
+    --color-beige: #e9e1d8;
+    --color-ink: #1d242b;
+    --color-ink-muted: #5c6670;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-cormorant), Georgia, Cambria, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .editorial-container {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark;
+  }
+
+  .hairline {
+    @apply border border-beige/90;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-24;
+  }
+}
